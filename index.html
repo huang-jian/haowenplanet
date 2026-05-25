@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>浩文的星球 - Welcome to Haowen's Planet</title>
+    <style>
+        /* 全局样式与宇宙暗黑风主题 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif, 'Microsoft YaHei';
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b0f19; /* 深邃星空蓝黑 */
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        header {
+            background-color: rgba(16, 22, 37, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 18px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #00ffcc; /* 极光青点缀 */
+            box-shadow: 0 4px 20px rgba(0, 255, 204, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: #00ffcc;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+        }
+
+        nav a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8; /* 天空蓝 */
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+        }
+
+        /* 星球横幅区 (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(11, 15, 25, 0.5), rgba(11, 15, 25, 0.95)), 
+                        url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1200') no-repeat center center/cover;
+            height: 65vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #00ffcc, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 8px rgba(0,255,192,0.3));
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #94a3b8;
+            max-width: 650px;
+            letter-spacing: 1px;
+        }
+
+        /* 主体布局 */
+        .container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin-bottom: 70px;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 700;
+            border-left: 5px solid #38bdf8;
+            padding-left: 15px;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+
+        /* 空间站档案卡片 */
+        .profile-card {
+            background: linear-gradient(135deg, #111827, #1f2937);
+            border-radius: 16px;
+            padding: 35px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+            border: 1px solid #2d3748;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .avatar-box {
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, #38bdf8, #00ffcc);
+            border-radius: 32px; /* 稍微带点圆角的硬朗正方形 */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 55px;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .profile-info {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .profile-info h3 {
+            font-size: 24px;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        .profile-info table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .profile-info td {
+            padding: 10px 0;
+            font-size: 16px;
+            border-bottom: 1px solid #1f2937;
+        }
+
+        .profile-info td.label {
+            color: #64748b;
+            width: 110px;
+            font-weight: 600;
+        }
+
+        /* 爱好/星球模块展示 */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .hobby-card {
+            background-color: #111827;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #2d3748;
+            transition: all 0.3s ease;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-8px);
+            border-color: #00ffcc;
+            box-shadow: 0 8px 25px rgba(0, 255, 204, 0.15);
+        }
+
+        .hobby-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* 蒙版特效 */
+        .hobby-img::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #111827);
+        }
+
+        .hobby-detail {
+            padding: 25px;
+        }
+
+        .hobby-detail h3 {
+            margin-bottom: 12px;
+            color: #00ffcc;
+            font-size: 20px;
+        }
+
+        .hobby-detail p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        /* 日常纪事 / 星球轨迹 */
+        .timeline {
+            position: relative;
+            padding-left: 25px;
+            border-left: 2px solid #1f2937;
+        }
+
+        .timeline-item {
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            background-color: #38bdf8;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #38bdf8;
+        }
+
+        .time-date {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 700;
+        }
+
+        .time-content {
+            background-color: #111827;
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 8px;
+            border: 1px solid #1f2937;
+            font-size: 15px;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: #090d16;
+            text-align: center;
+            padding: 25px;
+            font-size: 14px;
+            color: #475569;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* 响应式适配移动端 */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 16px; }
+            .profile-card { padding: 20px; gap: 20px; }
+            .avatar-box { width: 100px; height: 100px; font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 导航栏 -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">浩文的星球 🪐</div>
+            <nav>
+                <a href=" ">关于浩文</a >
+                <a href="#hobbies">核心图层</a >
+                <a href="#life">运行轨迹</a >
+            </nav>
+        </div>
+    </header>
+
+    <!-- 横幅区 -->
+    <div class="hero">
+        <h1>欢迎来到浩文的星球</h1>
+        <p>这里是一个13岁初一少年的数字化基地。左手掌控足球的领地，右手探索世界的未知。Welcome to my sub-universe.</p >
+    </div>
+
+    <!-- 主体内容 -->
+    <div class="container">
+
+        <!-- 关于我 -->
+        <section id="about">
+            <h2>🛸 星球主宰（关于我）</h2>
+            <div class="profile-card">
+                <div class="avatar-box">🚀</div>
+                <div class="profile-info">
+                    <h3>你好，我是浩文！</h3>
+                    <p style="color: #94a3b8; font-size: 15px;">目前就读于初中一年级（7年级）。在班里是一个热爱运动、充满好奇心的阳光大男孩。对我来说，生活就像一场精彩的足球赛，不到最后一秒绝不服输！</p >
+                    <table>
+                        <tr>
+                            <td class="label">当前年龄</td>
+                            <td>13 岁</td>
+                        </tr>
+                        <tr>
+                            <td class="label">当前身份</td>
+                            <td>初中一年级（初一新生）</td>
+                        </tr>
+                        <tr>
+                            <td class="label">绿茵特长</td>
+                            <td>足球（擅长奔跑与团队配合）</td>
+                        </tr>
+                        <tr>
+                            <td class="label">星球宣言</td>
+                            <td>“奔跑不息，探索不止，踢出属于自己的世界波！”</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 我的爱好 -->
+        <section id="hobbies">
+            <h2>🔋 星球核心（兴趣基地）</h2>
+            <div class="hobbies-grid">
+                <!-- 爱好1：足球 -->
+                <div class="hobby-card">
+                    <div class="hobby-img" style="background-image: url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=500');"></div>
+                    <div class="hobby-detail">
+                        <h3>热血绿茵 · 足球梦</h3>
+                        <p>足球是我的绝对热爱！无论是体育课上的分组对抗，还是周末和好哥们在球场上的大汗淋漓，进球那一刻的狂欢和团队并肩作战的默契，都是我最享受的时刻！</p >
+                    </div>
+                </div>
+                <!-- 爱好2：其他 -->
+                <div class="hobby-card">
+                    <div class="hobby-img" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=500');"></div>
+                    <div class="hobby-detail">
+                        <h3>未知领域 · 探索中</h3>
+                        <p>除了足球，初一的新生活也带给我许多新奇的挑战。课余时间喜欢钻研一些酷炫的数码科技，或者记录生活里有趣的一瞬间，这颗星球每天都在不断地扩建中！</p >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 生活日常 -->
+        <section id="life">
+            <h2>⏱️ 运行轨迹（成长记录）</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="time-date">2026年5月24日</div>
+                    <div class="time-content">🌌 “浩文的星球”个人网页正式搭建完成并成功上线！这是我记录初中生活、展示自我的一小步。</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-date">2026年5月</div>
+                    <div class="time-content">⚽ 刚和班级校队的小伙伴打了一场精彩的友谊赛。虽然大家都跑得很累，但精妙的传球配合真的太让人兴奋了！</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="time-date">2026年春季</div>
+                    <div class="time-content">🎒 步入初一的这两个学期，功课虽然比小学稍微紧凑了一些，但在慢慢摸索出自己的学习节奏，加油，初中生活！</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2026 浩文的星球. Designed for Haowen. Running on Passion & Football.</p >
+    </footer>
+
+</body>
+</html>
